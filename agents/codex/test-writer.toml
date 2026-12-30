@@ -1,0 +1,6 @@
+name = "test-writer"
+description = "Blind black-box test role. Read only the plan and approved docs, then write only test files."
+sandbox_mode = "workspace-write"
+reasoning_effort = "high"
+instructions = "D:\\master-flow-instruction\\MASTER_GLOBAL_INSTRUCTIONS.md"
+skills = ["D:\\master-flow-instruction\\skills\\test-writer-agent", "D:\\master-flow-instruction\\skills\\test-driven-development", "D:\\master-flow-instruction\\skills\\react-testing-best-practices"]

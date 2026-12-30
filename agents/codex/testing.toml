@@ -1,0 +1,6 @@
+name = "testing"
+description = "Read-only unifying runner for tests, lint, typecheck, builds, and Playwright checks."
+sandbox_mode = "read-only"
+reasoning_effort = "high"
+instructions = "D:\\master-flow-instruction\\MASTER_GLOBAL_INSTRUCTIONS.md"
+skills = ["D:\\master-flow-instruction\\skills\\testing-agent"]

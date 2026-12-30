@@ -1,0 +1,6 @@
+name = "developer"
+description = "Application-code role. Read the approved plan, write only src/** application files, and never write tests in Tier 2 or Tier 3."
+sandbox_mode = "workspace-write"
+reasoning_effort = "high"
+instructions = "D:\\master-flow-instruction\\MASTER_GLOBAL_INSTRUCTIONS.md"
+skills = ["D:\\master-flow-instruction\\skills\\developer-agent", "D:\\master-flow-instruction\\skills\\unslop-ui", "D:\\master-flow-instruction\\skills\\unslop-writing"]

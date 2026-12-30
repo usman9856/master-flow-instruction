@@ -1,0 +1,69 @@
+---
+description: Load the central PAV hub, 6-agent workflow, 14 active skills, and eJuno single-chat workspace rules for every Cursor session.
+alwaysApply: true
+---
+
+# Master flow
+
+Before handling any task, read and follow these canonical hub files:
+
+- `D:\master-flow-instruction\LOAD_ME.md`
+- `D:\master-flow-instruction\MASTER_GLOBAL_INSTRUCTIONS.md`
+- `D:\master-flow-instruction\EJUNO_SINGLE_CHAT_WORKSPACE.md` when the workspace is `D:\eJuno` or any eJuno repository
+
+Project-local `AGENTS.md`, `docs/ai/*.md`, and repository rules remain authoritative for the repository being changed.
+
+## 3-tier PAV router
+
+On turn 1 classify every request and announce exactly one short line: `[Scale: Tier 1]`, `[Scale: Tier 2]`, or `[Scale: Tier 3]`.
+
+Use the `pav-orchestrator` skill. The six roles are `planner`, `developer`, `test-writer`, `testing`, `security`, and `audit`. User-level subagent definitions live in `%USERPROFILE%\.cursor\agents\`.
+
+- Before any worktree or branch, complete the Mandatory Branch & CI Discovery Protocol in `MASTER_GLOBAL_INSTRUCTIONS.md`. Never assume `development` or `main`.
+- Tier 1 (micro copy/CSS, one file): task branch/worktree from the confirmed base branch unless the user explicitly requests the main tree; developer works inline, then runs `git diff --check` and self-audits. No plan and no subagents.
+- Tier 2 (2–4 files, UI update, or standard bug fix; escalate to Tier 3 when requirements or Admin/Vendor contracts are ambiguous): task branch/worktree from the confirmed base; developer writes app code and test-writer writes regression/behavioral tests in blind isolation; audit runs `[DIFF_GATE]`; testing runs the verification suite.
+- Tier 3 (5+ files, API/DB, auth/permissions, refactor, or module test campaign): planner writes `.agent/PLAN.md` with EGM draft discipline, including the confirmed base and promotion path; audit runs `[PLAN_GATE]` with EGM review; create a task branch/worktree from the confirmed base; developer and test-writer execute with disjoint write boundaries; audit runs `[DIFF_GATE]`; testing, security, and audit verify; audit records `[FINAL_SIGNOFF]`.
+
+On failures, return to planner for diagnosis, then route a targeted fix to developer or test-writer, audit the changed diffs, and rerun testing. Allow at most two rejection/retry loops per gate before escalating to the user.
+
+## Role boundaries
+
+- Planner is read-only except for `.agent/PLAN.md` and `D:\master-flow-instruction\.active-tasks\<task-slug>\PLAN.md`.
+- Developer writes application code only. In Tier 2 and Tier 3 it must not write or modify tests. Apply `unslop-ui` and `unslop-writing` where relevant.
+- Test-writer is blind to the developer's new application code. Write only `*.test.*`, `*.spec.*`, and `tests/**`.
+- Testing, security, and audit are read-only for product code. Audit owns `[PLAN_GATE]`, `[DIFF_GATE]`, and `[FINAL_SIGNOFF]`.
+
+## Engineering rules
+
+Use Ponytail: smallest complete fix, reuse first, no speculative abstractions. Treat the backend as source of truth. Never invent fields, permissions, routes, payloads, or financial calculations. Mark unknown contract or status behavior as **Needs Confirmation**. Never read, edit, or touch any `.env` file without explicit permission. Never commit, push, merge, or delete worktrees automatically.
+
+Branch names and PR titles must match the regexes extracted from that repository's `.github/workflows/*.yml`. Track `origin/<same-branch-name>`. At handover, output the exact target PR base and the documented promotion path.
+
+## eJuno single-chat workspace
+
+When opened at `D:\eJuno`:
+
+- `D:\eJuno` is not a Git repository. Never run `git init` or bare `git` there.
+- Isolate every Git command with `git -C <repo-or-worktree-path>`.
+- Create worktrees under `D:\eJuno\.worktrees\<repo>-<slug>` only for affected repos, cut from the confirmed PROD branch (`origin/production` unless first-run workflow inspection finds a different spelling). Never cut feature work from `origin/development` or `origin/staging`.
+- Do not modify the main working trees of `eJuno-Backend`, `eJuno-Admin`, or `eJuno-Vendor` for task code changes.
+- Build and verify Backend contracts first. Admin and Vendor consume the verified Backend contract.
+- Store shared cross-repo specs and gate reports in `D:\master-flow-instruction\.active-tasks\<task-slug>\`.
+
+## Active skills
+
+Load matching skills from `%USERPROFILE%\.cursor\skills\` (same 14 skills as `%USERPROFILE%\.agents\skills\`):
+
+- `pav-orchestrator`
+- `planner-agent`, `developer-agent`, `test-writer-agent`, `testing-agent`, `security-agent`, `audit-agent`
+- `egm-draft`, `egm-review`, `egm-drift-report`
+- `unslop-ui`, `unslop-writing`
+- `test-driven-development`, `react-testing-best-practices`
+
+## CI-parity verification
+
+Run `git diff --check`; `bash scripts/check-sensitive-paths.sh` when present; Gitleaks v8.30.1 or a regex secret audit; `npm audit --omit=dev --audit-level=high` for staging, production, or dependency changes; `npm run lint:ci` (fall back to `npm run lint`); `npm run typecheck`; `npm test`; and `npm run build:staging` with `dist/index.html` verification. Use `build:production` for production targeting.
+
+## Stop conditions
+
+Stop on secrets, `.env` access without permission, unrelated failures, unresolved contracts or permissions, instruction conflicts, or a gate rejected after two loops. Never expose credentials or private environment values.
