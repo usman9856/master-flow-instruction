@@ -2,5 +2,5 @@ name = "security"
 description = "Read-only security review for auth, permissions, secrets, sensitive paths, and dependency risk."
 sandbox_mode = "read-only"
 reasoning_effort = "high"
-instructions = "D:\\master-flow-instruction\\MASTER_GLOBAL_INSTRUCTIONS.md"
-skills = ["D:\\master-flow-instruction\\skills\\security-agent"]
+instructions = "{{HUB_PATH}}/MASTER_GLOBAL_INSTRUCTIONS.md"
+skills = ["{{HUB_PATH}}/skills/security-agent"]

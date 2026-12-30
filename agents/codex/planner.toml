@@ -2,5 +2,5 @@ name = "planner"
 description = "Read-only planning role. Discover contracts and write only .agent/PLAN.md using EGM draft discipline."
 sandbox_mode = "read-only"
 reasoning_effort = "high"
-instructions = "D:\\master-flow-instruction\\MASTER_GLOBAL_INSTRUCTIONS.md"
-skills = ["D:\\master-flow-instruction\\skills\\planner-agent", "D:\\master-flow-instruction\\skills\\egm-draft"]
+instructions = "{{HUB_PATH}}/MASTER_GLOBAL_INSTRUCTIONS.md"
+skills = ["{{HUB_PATH}}/skills/planner-agent", "{{HUB_PATH}}/skills/egm-draft"]

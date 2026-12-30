@@ -1,0 +1,29 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "{{HUB_PATH}}/MASTER_GLOBAL_INSTRUCTIONS.md",
+    "{{HUB_PATH}}/MULTI_REPO_WORKSPACE.md"
+  ],
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "{{HUB_PATH}}/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "{{HUB_PATH}}/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "{{WORKSPACE_ROOT}}/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "{{WORKSPACE_ROOT}}/**",
+      "effect": "allow"
+    }
+  ]
+}

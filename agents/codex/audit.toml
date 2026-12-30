@@ -2,5 +2,5 @@ name = "audit"
 description = "Read-only continuous gatekeeper for PLAN_GATE, DIFF_GATE, and FINAL_SIGNOFF."
 sandbox_mode = "read-only"
 reasoning_effort = "high"
-instructions = "D:\\master-flow-instruction\\MASTER_GLOBAL_INSTRUCTIONS.md"
-skills = ["D:\\master-flow-instruction\\skills\\audit-agent", "D:\\master-flow-instruction\\skills\\egm-review"]
+instructions = "{{HUB_PATH}}/MASTER_GLOBAL_INSTRUCTIONS.md"
+skills = ["{{HUB_PATH}}/skills/audit-agent", "{{HUB_PATH}}/skills/egm-review"]
