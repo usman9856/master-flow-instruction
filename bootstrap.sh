@@ -42,7 +42,7 @@ SKILLS=(
   pav-orchestrator planner-agent developer-agent test-writer-agent
   testing-agent security-agent audit-agent egm-draft egm-review
   egm-drift-report unslop-ui unslop-writing test-driven-development
-  react-testing-best-practices
+  react-testing-best-practices agent-reach
 )
 WORKFLOWS=(pav-plan.md pav-dev.md pav-test-write.md pav-verify.md pav-security.md pav-audit.md)
 
@@ -59,6 +59,7 @@ external_target() {
     unslop-writing) echo "$HUB/external/unslop-writing" ;;
     test-driven-development) echo "$HUB/external/superpowers/skills/test-driven-development" ;;
     react-testing-best-practices) echo "$HUB/external/react-skills/skills/react-testing-best-practices" ;;
+    agent-reach) echo "$HUB/external/agent-reach" ;;
     *) echo "" ;;
   esac
 }

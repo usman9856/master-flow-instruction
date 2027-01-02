@@ -13,7 +13,7 @@ $activeSkills = @(
   'pav-orchestrator', 'planner-agent', 'developer-agent', 'test-writer-agent',
   'testing-agent', 'security-agent', 'audit-agent', 'egm-draft', 'egm-review',
   'egm-drift-report', 'unslop-ui', 'unslop-writing', 'test-driven-development',
-  'react-testing-best-practices'
+  'react-testing-best-practices', 'agent-reach'
 )
 $externalTargets = @{
   'egm-draft' = Join-Path $hub 'external\elephant-goldfish-model\skills\egm-draft'
@@ -23,6 +23,7 @@ $externalTargets = @{
   'unslop-writing' = Join-Path $hub 'external\unslop-writing'
   'test-driven-development' = Join-Path $hub 'external\superpowers\skills\test-driven-development'
   'react-testing-best-practices' = Join-Path $hub 'external\react-skills\skills\react-testing-best-practices'
+  'agent-reach' = Join-Path $hub 'external\agent-reach'
 }
 $pavWorkflows = @('pav-plan.md', 'pav-dev.md', 'pav-test-write.md', 'pav-verify.md', 'pav-security.md', 'pav-audit.md')
 
