@@ -9,7 +9,8 @@ When this repository is cloned from GitHub, the agent must:
 3. Run the bootstrap installer from the repository root:
    - Windows PowerShell: `.\bootstrap.ps1 -Harness <codex|opencode|cursor|antigravity|all> [-WorkspaceRoot "<path>"] [-PruneOthers]`
    - macOS or Linux: `chmod +x ./bootstrap.sh` then `./bootstrap.sh --harness <codex|opencode|cursor|antigravity|all> [--workspace-root "<path>"] [--prune-others]`
-4. Verify that the active harness global rules, the six roles (`planner`, `developer`, `test-writer`, `testing`, `security`, `audit`), and all fourteen active skills resolve cleanly.
+4. Verify that the active harness global rules, the six roles (`planner`, `developer`, `test-writer`, `testing`, `security`, `audit`), and all fifteen active skills resolve cleanly.
+   - benchmark-compare: On-demand rework & visualization studio comparing UI/flows against real-world benchmarks (via agent-reach) before handing off to PAV.
 
 To authorize a new parent workspace later, re-run the bootstrap script with the updated `-WorkspaceRoot` / `--workspace-root` path.
 

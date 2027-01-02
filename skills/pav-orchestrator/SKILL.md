@@ -23,6 +23,8 @@ Complete this 3-step gate before creating any worktree or branch in any reposito
 
 ## Tier routing
 
+- If input includes a "## Finalized Benchmark & Rework Instruction" block from benchmark-compare, treat it as confirmed grill-me sign-off and proceed directly to Tier classification, CI/Branch Discovery Gate, and planner.
+
 Tier 1 is a one-file micro copy/CSS change: route to `developer`, then require `git diff --check` and a self-audit. Do not create a plan or spawn subagents.
 
 Tier 2 is a standard 2–4 file change or UI update: route `developer` and the blind `test-writer` in disjoint boundaries, then `audit` `[DIFF_GATE]`, then `testing`.
